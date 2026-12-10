@@ -43,7 +43,7 @@ body::after{content:'';position:fixed;inset:0;pointer-events:none;
 
 /* ---------- stage: 1600×900, scaled to fit ---------- */
 #viewport{position:fixed;inset:0;display:grid;place-items:center;z-index:1}
-#stage{width:1600px;height:900px;position:relative;transform-origin:center center;flex:none}
+#stage{width:1600px;height:900px;position:absolute;left:50%;top:50%;transform-origin:center center}
 .slide{position:absolute;inset:0;padding:84px 104px 92px;display:flex;flex-direction:column;
   opacity:0;visibility:hidden;transform:translateY(18px);
   transition:opacity .5s var(--ease),transform .6s var(--ease),visibility 0s linear .5s}
@@ -219,7 +219,7 @@ p{margin:0}
   html,body{overflow:visible;height:auto}
   body::before,body::after,#nav,#bar{display:none}
   #viewport{position:static;display:block}
-  #stage{transform:none!important;width:1600px;height:auto}
+  #stage{position:static;transform:none!important;width:1600px;height:auto}
   .slide{position:relative;opacity:1;visibility:visible;transform:none;height:900px;page-break-after:always;
     background:linear-gradient(160deg,#EEF4FD,#FBFAFF)}
   .glass{backdrop-filter:none;background:rgba(255,255,255,.85)}
@@ -454,7 +454,7 @@ p{margin:0}
   let i=0;
   function fit(){
     const s=Math.min(innerWidth/1600, innerHeight/900);
-    stage.style.transform='scale('+s+')';
+    stage.style.transform='translate(-50%,-50%) scale('+s+')';
   }
   function go(n){
     i=Math.max(0,Math.min(slides.length-1,n));
